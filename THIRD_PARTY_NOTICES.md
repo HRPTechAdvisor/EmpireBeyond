@@ -1,2 +1,1 @@
-# Third-party inventory
-No external code or assets bundled in this initial prototype. Roblox engine and services remain subject to Roblox terms. Record source URL, version, license and attribution before importing any dependency.
+# Third-party notices\nBrowser edition loads Three.js r170 (MIT) from jsDelivr. Copyright Three.js authors. License: https://github.com/mrdoob/three.js/blob/r170/LICENSE . No external art or Harvard/GFG code bundled. Procedural models and gameplay are original project implementations. Roblox edition uses Roblox services under platform terms.\n
