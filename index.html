@@ -11,7 +11,8 @@ mesh(new T.BoxGeometry(.9,1.8,.08),mat(0x29251f),0,.9,1.79,camp);
 const fire=new T.PointLight(0xff8c36,18,12,2);fire.position.set(0,1,5);scene.add(fire);
 mesh(new T.ConeGeometry(.45,.9,8),new T.MeshBasicMaterial({color:0xffa332}),0,.45,5);
 const crystals=[];for(let i=0;i<18;i++){let x=(rand()-.5)*120,z=(rand()-.5)*120;if(Math.hypot(x,z)<10)continue;let m=mesh(new T.OctahedronGeometry(.48),new T.MeshStandardMaterial({color:0x72d9e0,emissive:0x164d61,metalness:.4,roughness:.25}),x,.65,z);crystals.push(m)}
-let gems=0;try{let saved=JSON.parse(localStorage.getItem('wildlands-v4')||'null');if(saved&&Number.isFinite(saved.xp)&&Number.isFinite(saved.wood)&&Number.isFinite(saved.gems)){state.xp=Math.max(0,saved.xp);state.wood=Math.max(0,saved.wood);state.blade=!!saved.blade;gems=Math.max(0,saved.gems)}}catch{}
+function validSave(saved){return saved!==null&&typeof saved==='object'&&['xp','wood','gems'].every(k=>Number.isSafeInteger(saved[k])&&saved[k]>=0)&&typeof saved.blade==='boolean';}
+let gems=0;try{const saved=JSON.parse(localStorage.getItem('wildlands-v4')||'null');if(validSave(saved)){state.xp=saved.xp;state.wood=saved.wood;state.blade=saved.blade;gems=saved.gems}}catch{}
 const oldHud=hud;hud=function(){oldHud();$('stats').textContent+='  |  Gems '+gems+'  |  Lv '+(1+Math.floor(state.xp/100));try{localStorage.setItem('wildlands-v4',JSON.stringify({...state,gems}))}catch{}};
 const oldGather=gather;gather=function(){let m=crystals.find(m=>m.visible&&m.position.distanceTo(hero.position)<3);if(m){m.visible=false;gems++;state.xp+=15;hud();say('Aether crystal discovered.');return}oldGather()};$('gather').onclick=gather;
 const heal=document.createElement('button');heal.textContent='Rest';heal.onclick=()=>{if(hero.position.distanceTo(camp.position)>7){say('Return to the camp to recover.');return}state.hp=100;hud();say('Rested at camp.')};$('actions').append(heal);
